@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ListingShield Seller Auditor</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 390px;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 13px;
+    }
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { font-weight: 800; font-size: 14px; letter-spacing: -0.01em; }
+    .badge { font-size: 10px; background: #2563eb; padding: 2px 7px; border-radius: 999px; font-weight: 700; }
+    main { padding: 12px 14px 14px; }
+    label { display: block; font-size: 11px; font-weight: 700; color: #475569; margin: 8px 0 4px; text-transform: uppercase; letter-spacing: 0.03em; }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 12.5px;
+      font-family: inherit;
+      background: #fff;
+      color: #0f172a;
+    }
+    textarea { resize: vertical; min-height: 62px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .actions { display: flex; gap: 8px; margin-top: 10px; }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn-primary { background: #2563eb; color: #fff; flex: 1; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-secondary { background: #e2e8f0; color: #0f172a; }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-fix { background: #059669; color: #fff; margin-top: 8px; width: 100%; }
+    .card {
+      margin-top: 12px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .score-row { display: flex; align-items: center; justify-content: space-between; }
+    .score { font-size: 22px; font-weight: 900; }
+    .verdict { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+    .PASS { background: #d1fae5; color: #065f46; }
+    .REVIEW { background: #fef3c7; color: #92400e; }
+    .BLOCK_RISK { background: #fee2e2; color: #991b1b; }
+    .issue { border-top: 1px solid #f1f5f9; padding-top: 7px; margin-top: 7px; }
+    .issue-head { font-weight: 700; font-size: 12px; }
+    .issue-fix { color: #047857; font-size: 11.5px; margin-top: 2px; }
+    .muted { color: #64748b; font-size: 11px; }
+    details { margin-top: 10px; }
+    summary { cursor: pointer; font-size: 11.5px; font-weight: 700; color: #475569; }
+    footer {
+      border-top: 1px solid #e2e8f0;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      background: #fff;
+    }
+    a { color: #2563eb; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="brand">ListingShield</span>
+    <span class="badge">MV3 v1.0</span>
+  </header>
+  <main>
+    <div class="row">
+      <div>
+        <label for="platform">Platform</label>
+        <select id="platform">
+          <option value="amazon">Amazon</option>
+          <option value="tiktok_shop">TikTok Shop</option>
+        </select>
+      </div>
+      <div>
+        <label for="markets">Target Markets</label>
+        <select id="markets">
+          <option value="US">US</option>
+          <option value="US,DE,FR">US + EU (DE/FR)</option>
+          <option value="EU,DE,FR">EU (GPSR Strict)</option>
+          <option value="UK">UK</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="title">Product Title</label>
+    <input id="title" type="text" placeholder="Paste or grab active page title..." />
+
+    <label for="bullets">Bullets / Description</label>
+    <textarea id="bullets" placeholder="Selected text or listing bullets..."></textarea>
+
+    <div class="actions">
+      <button id="grabBtn" type="button" class="btn-secondary">Grab Active Page</button>
+      <button id="auditBtn" type="button" class="btn-primary">Audit Listing</button>
+    </div>
+
+    <div id="result" class="card" style="display:none;"></div>
+
+    <details>
+      <summary>Pro / Agency License Key (optional)</summary>
+      <label for="apiKey">X-API-Key</label>
+      <input id="apiKey" type="password" placeholder="cs_live_..." />
+      <p class="muted">Saved locally in Chrome storage. Sent only to shield.jzcsz.top.</p>
+    </details>
+  </main>
+  <footer>
+    <a href="https://shield.jzcsz.top/app" target="_blank" rel="noreferrer">Open Full Workspace →</a>
+    <a href="https://shield.jzcsz.top/pricing" target="_blank" rel="noreferrer">Upgrade Pro</a>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>
