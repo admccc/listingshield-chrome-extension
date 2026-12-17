@@ -1,4 +1,21 @@
-const API_BASE = 'https://shield.jzcsz.top';
+const API_BASES = ['https://shield.berylkit.com', 'https://shield.jzcsz.top'];
+
+async function postApi(path, bodyObj) {
+  let lastErr;
+  for (const base of API_BASES) {
+    try {
+      const resp = await fetch(`${base}${path}`, {
+        method: 'POST',
+        headers: buildHeaders(),
+        body: JSON.stringify(bodyObj),
+      });
+      if (resp.ok) return await resp.json();
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw lastErr || new Error('network_error');
+}
 
 const $ = (id) => document.getElementById(id);
 
@@ -106,17 +123,12 @@ async function runAudit() {
   btn.disabled = true;
   btn.textContent = 'Auditing...';
   try {
-    const resp = await fetch(`${API_BASE}/api/audit`, {
-      method: 'POST',
-      headers: buildHeaders(),
-      body: JSON.stringify(buildPayload()),
-    });
-    const data = await resp.json();
+    const data = await postApi('/api/audit', buildPayload());
     renderAudit(data);
   } catch (err) {
     const resEl = $('result');
     resEl.style.display = 'block';
-    resEl.innerHTML = `<div class="muted">Network error reaching shield.jzcsz.top: ${escapeHtml(err.message)}</div>`;
+    resEl.innerHTML = `<div class="muted">Network error reaching ListingShield API: ${escapeHtml(err.message)}</div>`;
   } finally {
     btn.disabled = false;
     btn.textContent = 'Audit Listing';
@@ -130,12 +142,7 @@ async function runAutoFix() {
   btn.textContent = 'Rewriting...';
   try {
     const payload = buildPayload();
-    const resp = await fetch(`${API_BASE}/api/auto-fix`, {
-      method: 'POST',
-      headers: buildHeaders(),
-      body: JSON.stringify({ listing: payload, platform: payload.platform, lang: 'en' }),
-    });
-    const data = await resp.json();
+    const data = await postApi('/api/auto-fix', { listing: payload, platform: payload.platform, lang: 'en' });
     if (data.fixed_listing) {
       if (data.fixed_listing.title !== undefined) $('title').value = data.fixed_listing.title;
       if (data.fixed_listing.bullets !== undefined) $('bullets').value = data.fixed_listing.bullets;
