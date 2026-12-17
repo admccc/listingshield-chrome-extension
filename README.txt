@@ -8,4 +8,4 @@ ListingShield Chrome Extension (Manifest V3) — Quick Install
 5. Pin "ListingShield" to your toolbar, open any Amazon Seller Central or TikTok Shop listing page, and click the extension icon to audit & rewrite in one click.
 
 Support: admccc@icloud.com
-Web Workspace: https://shield.jzcsz.top/app
+Web Workspace: https://shield.berylkit.com/app

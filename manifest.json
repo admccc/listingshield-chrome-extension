@@ -1,12 +1,25 @@
 {
   "manifest_version": 3,
   "name": "ListingShield — Seller Compliance Auditor",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Pre-flight Amazon, TikTok Shop & EU GPSR compliance checker. Audit listing titles and bullets directly from Seller Central.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "permissions": ["activeTab", "scripting", "storage"],
-  "host_permissions": ["https://shield.jzcsz.top/*"],
+  "host_permissions": [
+    "https://shield.berylkit.com/*",
+    "https://shield.jzcsz.top/*"
+  ],
   "action": {
     "default_title": "ListingShield Compliance Audit",
-    "default_popup": "popup.html"
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
   }
 }
